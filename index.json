@@ -17,6 +17,14 @@
         "description": "Architecture planning and review through a small expert panel guided by problem-matched books, plus a standing Tech lead with verified current web research."
       }
     ],
+    "hr": [
+      {
+        "ref": "hr/reference-check",
+        "name": "reference-check",
+        "version": "0.1.0",
+        "description": "Consent-first AI reference checks by phone over Dial: one message in, a neutral structured summary out, no scoring."
+      }
+    ],
     "lifestyle": [
       {
         "ref": "lifestyle/family-assistant",
