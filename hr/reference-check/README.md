@@ -33,7 +33,7 @@ ncl wirings create --channel-type telegram --platform-id "telegram:<chat-id>" --
 If a chat was already paired through the wizard, `ncl wirings list` and `ncl groups list` show the extra group; re-point the wiring with `ncl wirings create --messaging-group-id <chat-id> --agent-group-id <template-agent-id>` and delete the extra group.
 
 4. Say hello. Rese asks the onboarding questions (company name, recruiter, the Dial line number, default question set, consent path, retention window, call language) and writes `plugin-data/reference-check/company.md`.
-5. Optionally resume the two scheduled tasks, which start paused: `ncl tasks list --group <agent-group-id> --status paused`, then `ncl tasks resume <task-id>`.
+5. Optionally resume the two scheduled tasks, which start paused: `ncl tasks list --group <agent-group-id> --status paused`, then `ncl tasks resume <task-id>`. Both run automatically once resumed; skip either if you would rather handle stalled-check nudges or data retention by hand.
 
 ## How to run a check
 
