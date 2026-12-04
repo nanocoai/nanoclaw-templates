@@ -48,6 +48,14 @@
         "version": "1.0.0",
         "description": "Outbound SDR agent: prospecting, enrichment, sequencing, and CRM hygiene on HubSpot and Exa"
       }
+    ],
+    "support": [
+      {
+        "ref": "support/greentick",
+        "name": "greentick",
+        "version": "1.0.0",
+        "description": "Send and manage WhatsApp messages, templates, broadcasts, and automations from a conversation."
+      }
     ]
   }
 }
