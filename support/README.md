@@ -2,5 +2,8 @@
 
 Templates for support teams: ticket triage, drafting replies, escalation, and keeping a knowledge base current.
 
-No templates yet. Add one at `support/<template>/` and read
-[CONTRIBUTING.md](../CONTRIBUTING.md) first.
+| Template | Ref | What it does |
+| --- | --- | --- |
+| GreenTick | `support/greentick` | WhatsApp messages, templates, broadcasts, and automations for the signed-in GreenTick account |
+
+Read [CONTRIBUTING.md](../CONTRIBUTING.md) before adding another.
