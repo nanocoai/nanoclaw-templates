@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "valuedge-stock-research",
+  "version": "0.1.0",
+  "description": "Resolve stock tickers and prepare source-aware equity research briefs with ValuEdge.",
+  "author": { "name": "ValuEdge", "url": "https://valuedge.app" },
+  "extensions": {
+    "ai.nanoco.nanoclaw": { "agentName": "ValuEdge Stock Research" }
+  }
+}
