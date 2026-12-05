@@ -17,6 +17,14 @@
         "description": "Architecture planning and review through a small expert panel guided by problem-matched books, plus a standing Tech lead with verified current web research."
       }
     ],
+    "finance": [
+      {
+        "ref": "finance/valuedge-stock-research",
+        "name": "valuedge-stock-research",
+        "version": "0.1.0",
+        "description": "Resolve stock tickers and prepare source-aware equity research briefs with ValuEdge."
+      }
+    ],
     "lifestyle": [
       {
         "ref": "lifestyle/family-assistant",
