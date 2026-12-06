@@ -48,6 +48,14 @@
         "version": "1.0.0",
         "description": "Outbound SDR agent: prospecting, enrichment, sequencing, and CRM hygiene on HubSpot and Exa"
       }
+    ],
+    "social-media": [
+      {
+        "ref": "social-media/social-media-manager",
+        "name": "social-media-manager",
+        "version": "1.0.0",
+        "description": "Social media manager agent: collects post ideas, drafts, schedules and publishes posts across 16 networks, and reports on performance through PosteAhora"
+      }
     ]
   }
 }

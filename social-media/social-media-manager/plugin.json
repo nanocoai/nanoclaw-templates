@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "social-media-manager",
+  "version": "1.0.0",
+  "description": "Social media manager agent: collects post ideas, drafts, schedules and publishes posts across 16 networks, and reports on performance through PosteAhora",
+  "author": { "name": "PosteAhora", "url": "https://github.com/posteahora" },
+  "extensions": {
+    "ai.nanoco.nanoclaw": { "agentName": "Social Media Manager" }
+  }
+}
