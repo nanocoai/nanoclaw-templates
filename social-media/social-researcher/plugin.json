@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "social-researcher",
+  "version": "1.0.0",
+  "description": "Social media researcher agent: tracks named companies, accounts and hashtags on LinkedIn, X and other networks, and reports what was posted and what changed",
+  "author": { "name": "Juicer", "url": "https://www.juicer.io" }
+}

@@ -48,6 +48,14 @@
         "version": "1.0.0",
         "description": "Outbound SDR agent: prospecting, enrichment, sequencing, and CRM hygiene on HubSpot and Exa"
       }
+    ],
+    "social-media": [
+      {
+        "ref": "social-media/social-researcher",
+        "name": "social-researcher",
+        "version": "1.0.0",
+        "description": "Social media researcher agent: tracks named companies, accounts and hashtags on LinkedIn, X and other networks, and reports what was posted and what changed"
+      }
     ]
   }
 }
