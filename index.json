@@ -48,6 +48,14 @@
         "version": "1.0.0",
         "description": "Outbound SDR agent: prospecting, enrichment, sequencing, and CRM hygiene on HubSpot and Exa"
       }
+    ],
+    "support": [
+      {
+        "ref": "support/chatway",
+        "name": "chatway",
+        "version": "1.0.0",
+        "description": "AI customer support: live chat, WhatsApp, Instagram, Messenger and email in one shared inbox."
+      }
     ]
   }
 }
