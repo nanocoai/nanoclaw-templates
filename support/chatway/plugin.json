@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway",
+  "version": "1.0.0",
+  "description": "AI customer support: live chat, WhatsApp, Instagram, Messenger and email in one shared inbox.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "chatway",
+    "customer-support",
+    "live-chat",
+    "ai-customer-support",
+    "helpdesk",
+    "omnichannel",
+    "shared-inbox",
+    "whatsapp-business",
+    "instagram",
+    "facebook-messenger",
+    "email-support",
+    "ecommerce",
+    "customer-service",
+    "ai-agent",
+    "mcp",
+    "support-automation"
+  ]
+}
