@@ -63,9 +63,9 @@ That `sales/sdr` path is exactly what you pass to `--template`.
 
 ## Anatomy of a template
 
-A template is an [Agent Plugins](https://agent-plugins.org) 1.0.0 directory.
-The portable surface (skills, MCP servers) follows the spec exactly, and
-everything NanoClaw-specific rides in the `ai.nanoco.nanoclaw/` extension
+A template is an [Agent Plugins](https://agent-plugins.org) 1.0.0 or 1.1.0
+directory. The portable surface (skills, MCP servers) follows the spec exactly,
+and everything NanoClaw-specific rides in the `ai.nanoco.nanoclaw/` extension
 directory and manifest key, which other plugin clients skip by rule. A template
 from this registry is a fully conformant plugin: dropped into another
 spec-compatible client, its skills and MCP servers load, and the NanoClaw
@@ -99,9 +99,10 @@ plugin, with the NanoClaw-only slots simply left empty.
 Notes for template authors:
 
 - **`plugin.json` is the discovery marker.** `$schema` must be exactly
-  `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json` and `name` is
-  1-64 chars of lowercase alphanumerics, hyphens, and periods (start/end
-  alphanumeric, no `--` or `..` runs). An optional
+  `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`, or the same URL
+  with `1.1.0`. Prefer 1.0.0: a NanoClaw release from before 1.1.0 support
+  refuses a 1.1.0 template. `name` is 1-64 chars of lowercase alphanumerics,
+  hyphens, and periods (start/end alphanumeric, no `--` or `..` runs). An optional
   `extensions["ai.nanoco.nanoclaw"].agentName` sets the stamped agent's
   display name; without it the agent is named after the template folder.
 - **A persona is recommended, not required.** A plain Agent Plugin with no
@@ -123,8 +124,8 @@ Notes for template authors:
   skills convention. A non-conforming skill is skipped with a notice at stamp
   time, never silently.
 - **`mcp.json`** has exactly two top-level fields, `$schema`
-  (`https://agent-plugins.org/schemas/1.0.0/mcp.schema.json`) and
-  `mcpServers`. Every server declares its transport: `"type": "stdio"`
+  (`https://agent-plugins.org/schemas/1.0.0/mcp.schema.json`, or `1.1.0` when
+  `plugin.json` says 1.1.0) and `mcpServers`. Every server declares its transport: `"type": "stdio"`
   (`command` + `args` + optional `env`) or `"type": "streamable-http"`
   (HTTPS `url` + optional `headers`). `sse` is not supported. A stdio
   `command` is a single token: a bare executable name or a `./`-relative path
