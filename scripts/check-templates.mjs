@@ -4,12 +4,12 @@
  *
  * A template is a <category>/<template>/ directory containing plugin.json.
  * Enforced here:
- *   - plugin.json: exact 1.0.0 $schema, valid name
+ *   - plugin.json: exact 1.0.0 or 1.1.0 $schema, valid name
  *   - persona (ai.nanoco.nanoclaw/context/instructions.md) optional — plain
  *     Agent Plugins are accepted; if the file exists it must be non-empty
  *   - no legacy layout (context/instructions.md without plugin.json), no .mcp.json
- *   - mcp.json: exact $schema, exactly two top-level fields, declared type on
- *     every server, no credential-shaped env/header values ("placeholder" ok)
+ *   - mcp.json: $schema of the same version as plugin.json, exactly two
+ *     top-level fields, declared type on every server, no credential-shaped env/header values ("placeholder" ok)
  *   - skills/<name>/SKILL.md frontmatter has name + description
  *   - no symlinks anywhere in a template
  *
@@ -19,8 +19,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
-const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
+// plugin.json $schema -> the mcp.json $schema of the same Agent Plugins version.
+const SCHEMAS = new Map(
+  ['1.0.0', '1.1.0'].map((version) => [
+    `https://agent-plugins.org/schemas/${version}/plugin.schema.json`,
+    `https://agent-plugins.org/schemas/${version}/mcp.schema.json`,
+  ]),
+);
 const NAME_RE = /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/;
 // Mirrors NanoClaw's stamp-time secret lint (src/modules/self-mod/request.ts).
 const SECRET_VALUE_RE = /^(sk-|ghp_|github_pat_|xox[a-z]-|AKIA|-----BEGIN )/;
@@ -50,12 +55,14 @@ function checkNoSymlinks(tpl, dir, rel = '') {
 
 function checkManifest(tpl, dir) {
   const manifest = readJson(tpl, path.join(dir, 'plugin.json'));
-  if (manifest === undefined) return;
-  if (manifest.$schema !== PLUGIN_SCHEMA) fail(tpl, `plugin.json $schema must be "${PLUGIN_SCHEMA}"`);
+  if (manifest === undefined) return undefined;
+  const mcpSchema = SCHEMAS.get(manifest.$schema);
+  if (!mcpSchema) fail(tpl, `plugin.json $schema must be one of: ${[...SCHEMAS.keys()].join(', ')}`);
   const name = manifest.name;
   if (typeof name !== 'string' || name.length > 64 || !NAME_RE.test(name) || name.includes('--') || name.includes('..')) {
     fail(tpl, 'plugin.json name must be 1-64 lowercase alphanumerics/hyphens/periods, no -- or .. runs');
   }
+  return mcpSchema;
 }
 
 function checkSecretValues(tpl, server, kind, values) {
@@ -72,13 +79,14 @@ function checkSecretValues(tpl, server, kind, values) {
   }
 }
 
-function checkMcp(tpl, dir) {
+/** `schema` is undefined when plugin.json is itself wrong, which is already reported. */
+function checkMcp(tpl, dir, schema) {
   const file = path.join(dir, 'mcp.json');
   if (!fs.existsSync(file)) return;
   const mcp = readJson(tpl, file);
   if (mcp === undefined) return;
   const keys = Object.keys(mcp);
-  if (mcp.$schema !== MCP_SCHEMA) fail(tpl, `mcp.json $schema must be "${MCP_SCHEMA}"`);
+  if (schema && mcp.$schema !== schema) fail(tpl, `mcp.json $schema must be "${schema}" to match plugin.json`);
   if (keys.some((k) => k !== '$schema' && k !== 'mcpServers')) fail(tpl, 'mcp.json allows exactly $schema and mcpServers');
   for (const [server, entry] of Object.entries(mcp.mcpServers ?? {})) {
     if (typeof entry !== 'object' || entry === null) {
@@ -157,8 +165,7 @@ for (const category of fs.readdirSync(ROOT, { withFileTypes: true })) {
     }
     templates.push(tpl);
     checkNoSymlinks(tpl, dir);
-    checkManifest(tpl, dir);
-    checkMcp(tpl, dir);
+    checkMcp(tpl, dir, checkManifest(tpl, dir));
     checkSkills(tpl, dir);
     checkTasks(tpl, dir);
     if (fs.existsSync(path.join(dir, '.mcp.json'))) fail(tpl, '.mcp.json is the legacy name; use mcp.json');

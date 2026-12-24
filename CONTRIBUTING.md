@@ -53,7 +53,7 @@ anyone reading the folder. Neither is stripped when the template is later edited
 
 ## What a template is
 
-A template is an [Agent Plugins](https://agent-plugins.org) 1.0.0 directory
+A template is an [Agent Plugins](https://agent-plugins.org) 1.0.0 or 1.1.0 directory
 that NanoClaw stamps into a working agent. The portable parts (skills, MCP
 servers) follow the spec; the NanoClaw-specific parts live in the
 `ai.nanoco.nanoclaw/` extension directory:
@@ -200,7 +200,7 @@ for its author.
 ## PR checklist
 
 - [ ] Template lives under an appropriate `<category>/<template>/`.
-- [ ] `plugin.json` is present with the exact 1.0.0 `$schema` and a valid `name`.
+- [ ] `plugin.json` is present with the exact 1.0.0 or 1.1.0 `$schema` and a valid `name`.
 - [ ] If the template ships `ai.nanoco.nanoclaw/context/instructions.md`, it is
       nonempty. A persona is optional — without one, the stamped agent uses
       NanoClaw's default project doc.
